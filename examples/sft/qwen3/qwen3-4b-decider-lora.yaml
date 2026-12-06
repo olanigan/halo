@@ -1,0 +1,64 @@
+# Halo Competition, flagship: agentic-coding decider. LoRA SFT of Qwen3-4B-Instruct-2507 on a one-token yes/no label
+# for "will this coding-agent session resolve its task". Starts from qwen3-4b-ultrachat-lora.yaml.
+#
+# Row format (data/halo-format/build.py): {"messages": [user, assistant]}. The user turn holds the first N agent steps
+# as a transcript; the assistant turn is "yes" or "no". The session is one user turn, so the only assistant turn in a
+# row is the label, and completion-only loss trains the label alone.
+#
+# Before a run: the dataset must be a Hub repo (the training file is not committed; it is over the size limit).
+# Replace the placeholder below with the published repo, and keep N and max_length as set by D9 in PLAN.md.
+#
+# Launch (inside the Halo image, on one GPU):
+#   halo launch sft examples/sft/qwen3/qwen3-4b-decider-lora.yaml -n 1 --report_to=none
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+
+# --- Dataset ---
+dataset:
+- "TODO-HUB-REPO-FOR-DECIDER-TRAIN-SPLIT"
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.01  # 1% of the train split, for in-training loss only; the judged eval uses the held-out instances
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+num_train_epochs: 1.0
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 32
+
+# --- Sequence Length ---
+# D9 proposal: N = 5 steps and 4096 tokens. build.py drops rows above max_length and reports the count per class.
+max_length: 4096
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/sft-qwen3-4b-decider-lora
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
