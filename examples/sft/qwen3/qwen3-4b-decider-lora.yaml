@@ -41,9 +41,10 @@ num_train_epochs: 1.0
 gradient_accumulation_steps: 4
 gradient_checkpointing_kwargs:
   use_reentrant: false
-learning_rate: 1.0e-04
+learning_rate: 5.0e-05
 lr_scheduler_type: cosine
-warmup_steps: 32
+warmup_steps: 50
+weight_decay: 0.01
 
 # --- Sequence Length & Packing ---
 # D9 confirmed: N = 5 steps and 4096 tokens. build.py drops rows above max_length and reports the count per class.
@@ -53,10 +54,10 @@ packing: true
 # --- Output ---
 output_dir: checkpoints/sft-qwen3-4b-decider-lora
 eval_strategy: steps
-eval_steps: 250
+eval_steps: 200
 save_strategy: steps
-save_steps: 500
-save_total_limit: 3
+save_steps: 400
+save_total_limit: 5
 save_only_model: true
 
 # --- Logging ---
