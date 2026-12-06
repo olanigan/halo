@@ -1,0 +1,70 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "n_steps": 5,
+  "max_length": 4096,
+  "marker": "<|im_start|>assistant\n",
+  "labels": {
+    "yes": [
+      9693
+    ],
+    "no": [
+      2152
+    ]
+  },
+  "split_sha256": "e1ef4e60b918bf3818a0a1d4ef2f2f5d33e9135cdd121f9b868284d1797fff7b",
+  "counts": {
+    "train": {
+      "kept": 45757,
+      "kept_y0": 38524,
+      "over_max_length_dropped": 10918,
+      "over_max_length_dropped_y0": 8970,
+      "kept_y1": 7233,
+      "over_max_length_dropped_y1": 1948,
+      "short_of_n_steps": 1530
+    },
+    "cal": {
+      "short_of_n_steps": 203,
+      "over_max_length_dropped": 1388,
+      "over_max_length_dropped_y0": 1121,
+      "kept": 7918,
+      "kept_y0": 6750,
+      "over_max_length_dropped_y1": 267,
+      "kept_y1": 1168
+    },
+    "eval": {
+      "short_of_n_steps": 290,
+      "kept": 7430,
+      "kept_y0": 5944,
+      "over_max_length_dropped": 2195,
+      "over_max_length_dropped_y1": 463,
+      "over_max_length_dropped_y0": 1732,
+      "kept_y1": 1486
+    },
+    "unassigned": {}
+  },
+  "chatml_audit": {
+    "checked_candidates": 61105,
+    "dropped_total": 0,
+    "im_start_hits": 0,
+    "im_end_hits": 0,
+    "by_side": {
+      "train": 0,
+      "cal": 0,
+      "eval": 0
+    },
+    "kept_rows_with_chatml_tokens": 0,
+    "sample_dropped_instance_ids": []
+  },
+  "template_check": {
+    "checked": 200,
+    "marker_count_ok": 200,
+    "label_span_ok": 200,
+    "inference_prefix_ok": 200,
+    "failure_instance_ids": []
+  },
+  "output_files_bytes": {
+    "train.jsonl": 456356189,
+    "cal_items.jsonl": 75831164,
+    "eval_items.jsonl": 74546322
+  }
+}
