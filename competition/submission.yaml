@@ -70,7 +70,7 @@ finetune:
     - "nebius: meta-llama/Meta-Llama-3.1-405B-Instruct"
   eval_command: "python3 competition/eval/score_model.py --model Qwen/Qwen3-4B-Instruct-2507 --adapter olanigan/qwen3-4b-halo-decider-lora --dataset olanigan/halo-decider-swe-n5-eval --eval-split eval --cal-split cal --batch-size 16 --max-length 4096 --seed 42 --output-dir /tmp/halo-decider-eval"
   eval_data: "olanigan/halo-decider-swe-n5-eval"
-  post: ""
+  post: "https://x.com/Salal8/status/2132333732530954344"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -83,17 +83,17 @@ partner:
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
   - "Qwen/Qwen3-4B-Instruct-2507"
   - "nebius/SWE-agent-trajectories"
   - "nebius/SWE-bench-extra"
-writeup: ""
+writeup: "https://huggingface.co/spaces/olanigan/halo-coding-decider"
 artifacts: []
 agents:
   - {name: "Antigravity", model: "Gemini 4 Neon"}
   - {name: "Claude Code", model: "Claude"}
-notes: "3-way repo-level split SHA-256: e1ef4e60b918bf3818a0a1d4ef2f2f5d33e9135cdd121f9b868284d1797fff7b (zero repo or instance overlap). Seed 42 checkpoint-800 was selected via a 5-checkpoint cal sweep (400/800/1200/1600/1871) on the 1-epoch cosine schedule; seeds 43 and 44 ran the exact pinned max_steps=800 cosine schedule. All HF repos are currently private pending final submission."
+notes: "3-way repo-level split SHA-256: e1ef4e60b918bf3818a0a1d4ef2f2f5d33e9135cdd121f9b868284d1797fff7b (zero repo or instance overlap). Seed 42 checkpoint-800 was selected via a 5-checkpoint cal sweep (400/800/1200/1600/1871) on the 1-epoch cosine schedule; seeds 43 and 44 ran the exact pinned max_steps=800 cosine schedule. All HF repos (adapter, datasets, and Space) are public."
 limitations: "Evaluated on prefixes up to N=5 agent steps and <=4096 Qwen3 tokens (14,501 trajectories >4096 tokens and 2,023 trajectories <5 steps were dropped, with slightly higher length-drop rate on resolved rows). Temperature scaling requires a small held-out calibration split from the target deployment distribution. General language-benchmark regressions were not separately measured beyond keeping LoRA adapters lightweight (3.18% trainable params) on the frozen base model."
 extra: {model: "Qwen/Qwen3-4B-Instruct-2507"}
